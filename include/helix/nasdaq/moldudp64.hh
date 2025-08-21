@@ -16,7 +16,7 @@
 #include "helix/helix.hh"
 #include "helix/net.hh"
 
-#include <experimental/optional>
+#include <optional>
 
 namespace helix {
 
@@ -33,7 +33,7 @@ class moldudp64_session : public session {
     send_callback _send_cb;
     uint64_t _expected_seq_no = 1;
     moldudp64_state _state = moldudp64_state::synchronized;
-    std::experimental::optional<uint64_t> _sync_to_seq_no;
+    std::optional<uint64_t> _sync_to_seq_no;
 public:
     explicit moldudp64_session(void *data);
 
@@ -116,7 +116,7 @@ size_t moldudp64_session<Handler>::process_packet(const net::packet_view& packet
     if (_state == moldudp64_state::gap_fill) {
         if (_expected_seq_no >= *_sync_to_seq_no) {
             _state = moldudp64_state::synchronized;
-            _sync_to_seq_no = std::experimental::nullopt;
+            _sync_to_seq_no = std::nullopt;
         } else {
             retransmit_request(recv_seq_no, _expected_seq_no);
         }

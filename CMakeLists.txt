@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.10)
 
 project(helix)
 
@@ -22,13 +22,15 @@ find_package(PkgConfig)
 
 pkg_check_modules(LIBUV REQUIRED libuv>=1.0)
 include_directories(${LIBUV_INCLUDE_DIRS})
+link_directories(${LIBUV_LIBRARY_DIRS})
+include_directories(${Boost_INCLUDE_DIRS})
 
 include_directories("include")
 
 set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -fsanitize=address -fno-omit-frame-pointer")
 
 set(CMAKE_C_FLAGS "-Iinclude -Wall -O3 -g -std=gnu11")
-set(CMAKE_CXX_FLAGS "-Iinclude -Wall -O3 -g -std=c++14")
+set(CMAKE_CXX_FLAGS "-Iinclude -Wall -O3 -g -std=c++17")
 
 set(libSrcs ${libSrcs}
     src/event.cc
@@ -43,6 +45,9 @@ set(libSrcs ${libSrcs}
 )
 
 add_library(helix ${libSrcs} include/helix/nasdaq/moldudp_messages.h)
+target_include_directories(helix PRIVATE ${Boost_INCLUDE_DIRS})
+target_link_libraries(helix ${Boost_LIBRARIES} ${LIBUV_LIBRARIES})
+
 
 set(cxxHeaders
     include/helix/nasdaq/moldudp_messages.h

@@ -1,23 +1,25 @@
-#
-# Build artifacts:
-#
-/helix.pc
-/libhelix.a
-/helix-top
-/helix-trace
-/order_book_perf_test
+# macOS
+.DS_Store
 
-#
-# CMake-generated:
-#
-/CMakeCache.txt
-/CMakeFiles
-/Doxyfile
-/Makefile
-/cmake_install.cmake
-/install_manifest.txt
+# IDE files
+.vscode/
 
-#
-# Doxygen-generated:
-#
-/html
+# Data files - these can be very large (GBs)
+*.csv
+*.itch
+*.NASDAQ_ITCH50
+*.gz/
+01302019.NASDAQ_ITCH50.gz/
+AMZN_2012-06-21_ITCH.csv
+sample.itch
+
+# Build artifacts
+build/
+CMakeCache.txt
+CMakeFiles/
+*.pc
+helix-trace
+helix-top
+order_book_perf_test
+libhelix.*
+Makefile
